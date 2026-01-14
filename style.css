@@ -1,0 +1,61 @@
+:root {
+    --bg-app: #E3EEF6;
+    --primary: #419D78;
+    --card-dark: #3E4C6B;
+    --text-dark: #253745;
+    --white: #FFFFFF;
+    --nav-height: 75px;
+}
+
+body { background-color: var(--bg-app); color: var(--text-dark); font-family: 'Roboto', sans-serif; margin: 0; padding: 0; overflow: hidden; }
+
+#app-container { height: calc(100vh - var(--nav-height)); overflow-y: auto; padding: 20px; box-sizing: border-box; }
+
+.tab-content { display: none; animation: fadeUp 0.3s ease; padding-bottom: 30px; }
+.tab-content.active { display: block; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* TARJETA CDMX CORREGIDA */
+.weather-card-cdmx { background: var(--card-dark); color: white; border-radius: 25px; padding: 0; overflow: hidden; margin-bottom: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+.cdmx-header { text-align: center; padding: 12px; font-size: 13px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+.cdmx-body {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 10px;
+    align-items: center; /* ESTO ELIMINA EL HUECO ARRIBA */
+}
+
+.cdmx-column { text-align: center; flex: 1; }
+.main-weather h2 { font-size: 34px; margin: 0; line-height: 1; }
+.weather-icon-circle { width: 50px; height: 50px; background: rgba(0,0,0,0.3); border-radius: 50%; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+
+/* GAUGES */
+.gauge-container { position: relative; width: 65px; margin: 0 auto 2px; }
+.gauge-bg { fill: none; stroke: rgba(255,255,255,0.15); stroke-width: 9; stroke-linecap: round; }
+.gauge-value { fill: none; stroke-width: 9; stroke-linecap: round; transition: stroke-dasharray 1s ease; }
+.cdmx-column strong { display: block; font-size: 13px; margin-top: 2px; }
+.cdmx-column span { font-size: 10px; opacity: 0.6; text-transform: uppercase; }
+
+/* WIDGETS GRID */
+.info-grid-container { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 25px; }
+.info-widget { background: white; padding: 15px; border-radius: 20px; display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+.forecast-wide { grid-column: 1 / span 2; flex-direction: column; align-items: flex-start; gap: 5px; height: auto; min-height: 85px; }
+.widget-icon { font-size: 20px; background: #F0F7FF; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 12px; }
+.widget-data small { display: block; font-size: 9px; font-weight: 800; color: #999; letter-spacing: 0.5px; }
+.widget-data b { font-size: 14px; color: var(--card-dark); }
+
+/* UI Y NAVEGACIÓN */
+.cdmx-footer { background: rgba(0,0,0,0.2); display: flex; justify-content: space-around; padding: 12px; font-size: 11px; }
+.status-banner { background-color: var(--primary); color: white; padding: 15px; border-radius: 18px; text-align: center; font-weight: 700; margin-bottom: 15px; cursor: pointer; }
+.action-btn { width: 100%; background: #BCCCDC; border: none; padding: 15px; border-radius: 15px; font-weight: 600; color: #4A5C6A; margin-bottom: 25px; }
+.android-nav { position: fixed; bottom: 0; left: 0; width: 100%; height: var(--nav-height); background: #D9E4EC; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid #c9d6e0; z-index: 1000; }
+.nav-item { text-align: center; color: #555; font-size: 11px; flex: 1; }
+.nav-item.active { color: var(--text-dark); font-weight: bold; }
+
+/* MODALES */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 2000; }
+.modal-content { background: white; padding: 25px; border-radius: 25px; max-width: 400px; width: 90%; }
+.dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.verde { background: #419D78; } .naranja { background: #ffa500; } .rojo { background: #ff4b2b; }

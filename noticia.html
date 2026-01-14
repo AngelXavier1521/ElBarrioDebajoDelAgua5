@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noticia Detallada | El Barrio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { padding: 20px; overflow-y: auto; background: var(--bg-dark); }
+        .article-img { width: 100%; border-radius: 15px; margin-bottom: 20px; border: 1px solid var(--border); }
+        .content { line-height: 1.6; color: var(--text-main); text-align: justify; }
+        .back-btn { display: inline-block; margin-bottom: 20px; color: var(--text-dim); text-decoration: none; border: 1px solid var(--border); padding: 5px 15px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Regresar</a>
+    <img id="noticia-img" src="" class="article-img" alt="Imagen Noticia">
+    <h1 id="noticia-titulo">Cargando...</h1>
+    <div id="noticia-cuerpo" class="content"></div>
+
+    <script>
+        const dataNoticias = {
+            1: { t: "Niveles del Canal de la Compañía al 70%", c: "Las autoridades de Chimalhuacán reportan un incremento significativo. Se recomienda a la población de las zonas bajas mantenerse en alerta.", img: "https://images.unsplash.com/photo-1545048702-79362596cdc9?auto=format&fit=crop&w=800" },
+            2: { t: "Chimalhuacán inicia limpieza de cárcamos", c: "Brigadas municipales trabajan en la remoción de toneladas de basura que obstruyen el flujo del drenaje pluvial.", img: "https://images.unsplash.com/photo-1584824486509-112e4181ff6b?auto=format&fit=crop&w=800" },
+            3: { t: "Línea A: Retrasos por encharcamientos", c: "El servicio se ve afectado en el tramo Los Reyes - La Paz. Usuarios reportan filtraciones en estaciones subterráneas.", img: "https://images.unsplash.com/photo-1510511459019-5dee997dd1db?auto=format&fit=crop&w=800" },
+            4: { t: "Alerta en colonias bajas de Nezahualcóyotl", c: "Se activa protocolo de emergencia en Neza ante el pronóstico de tormentas eléctricas persistentes.", img: "https://images.unsplash.com/photo-1468413253725-0d5181091126?auto=format&fit=crop&w=800" },
+            5: { t: "Nuevas escenas AR disponibles", c: "La aplicación 'El Barrio Bajo El Agua' estrena visualizaciones interactivas de inundaciones históricas.", img: "https://images.unsplash.com/photo-1633167606207-d840b5070fc2?auto=format&fit=crop&w=800" },
+            6: { t: "Clima: Onda tropical afectará el oriente", c: "Se esperan acumulados de lluvia superiores a los 50mm en las próximas 24 horas en la zona metropolitana.", img: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=800" },
+            7: { t: "Instalan bombas temporales en Valle de Chalco", c: "Con el fin de evitar inundaciones en las principales avenidas, se han desplegado equipos de bombeo de alto poder.", img: "https://images.unsplash.com/photo-1541339907198-e08756edd811?auto=format&fit=crop&w=800" },
+            8: { t: "Vecinos organizan faena de limpieza", c: "Comunidades de la zona oriente se unen para limpiar alcantarillas y retirar escombros de las calles principales.", img: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=800" },
+            9: { t: "Refugios habilitados en Iztapalapa", c: "En caso de evacuación, los centros comunitarios han sido adecuados con insumos básicos para las familias.", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800" },
+            10: { t: "¿Cómo proteger tu casa de la lluvia?", c: "Expertos recomiendan el sellado de puertas y la revisión constante de las bajadas de agua pluvial.", img: "https://images.unsplash.com/photo-1518005020480-1cd3460bb994?auto=format&fit=crop&w=800" }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+        const noticia = dataNoticias[id] || dataNoticias[1];
+        
+        document.getElementById('noticia-titulo').innerText = noticia.t;
+        document.getElementById('noticia-cuerpo').innerText = noticia.c;
+        document.getElementById('noticia-img').src = noticia.img;
+    </script>
+</body>
+</html>

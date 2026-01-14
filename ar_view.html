@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+    <head>
+        <title>AR View | El Barrio Bajo El Agua</title>
+        <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
+        <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+        <script src="https://raw.githack.com/donmccurdy/aframe-extras/master/dist/aframe-extras.loaders.min.js"></script>
+        <script src="https://raw.githack.com/AR-js-org/studio-backend/master/src/modules/marker/tools/gesture-detector.js"></script>
+        <script src="https://raw.githack.com/AR-js-org/studio-backend/master/src/modules/marker/tools/gesture-handler.js"></script>
+        <style>
+            .close-ar { position: fixed; top: 20px; left: 20px; z-index: 1000; padding: 12px 20px; background: #11212D; color: white; border: 1px solid #253745; border-radius: 10px; text-decoration: none; font-size: 14px; }
+        </style>
+    </head>
+    <body style="margin: 0; overflow: hidden;">
+        <a href="index.html" class="close-ar">✕ Salir de AR</a>
+        <a-scene vr-mode-ui="enabled: false;" loading-screen="enabled: false;" renderer="logarithmicDepthBuffer: true;" arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;" id="scene" embedded gesture-detector>
+            <a-assets>
+                <a-asset-item id="asset-1" src="assets/asset1.glb"></a-asset-item>
+                <a-asset-item id="asset-2" src="assets/asset2.glb"></a-asset-item>
+                <a-asset-item id="asset-3" src="assets/asset3.glb"></a-asset-item>
+                <a-asset-item id="asset-4" src="assets/asset4.glb"></a-asset-item>
+                <a-asset-item id="asset-5" src="assets/asset5.glb"></a-asset-item>
+            </a-assets>
+
+            <a-marker id="marker-1" type="pattern" url="assets/marker1.patt" raycaster="objects: .clickable" emitevents="true" cursor="fuse: false; rayOrigin: mouse;">
+                <a-entity scale="0.02988 0.02988 0.02988" animation-mixer="loop: repeat" gltf-model="#asset-1" class="clickable" gesture-handler></a-entity>
+            </a-marker>
+            <a-marker id="marker-2" type="pattern" url="assets/marker2.patt" raycaster="objects: .clickable" emitevents="true" cursor="fuse: false; rayOrigin: mouse;">
+                <a-entity scale="0.01840 0.01840 0.01840" animation-mixer="loop: repeat" gltf-model="#asset-2" class="clickable" gesture-handler></a-entity>
+            </a-marker>
+            <a-marker id="marker-3" type="pattern" url="assets/marker3.patt" raycaster="objects: .clickable" emitevents="true" cursor="fuse: false; rayOrigin: mouse;">
+                <a-entity scale="0.03292 0.03292 0.03292" animation-mixer="loop: repeat" gltf-model="#asset-3" class="clickable" gesture-handler></a-entity>
+            </a-marker>
+            <a-marker id="marker-4" type="pattern" url="assets/marker4.patt" raycaster="objects: .clickable" emitevents="true" cursor="fuse: false; rayOrigin: mouse;">
+                <a-entity scale="0.02611 0.02611 0.02611" animation-mixer="loop: repeat" gltf-model="#asset-4" class="clickable" gesture-handler></a-entity>
+            </a-marker>
+            <a-marker id="marker-5" type="pattern" url="assets/marker5.patt" raycaster="objects: .clickable" emitevents="true" cursor="fuse: false; rayOrigin: mouse;">
+                <a-entity scale="0.03707 0.03707 0.03707" animation-mixer="loop: repeat" gltf-model="#asset-5" class="clickable" gesture-handler></a-entity>
+            </a-marker>
+            <a-entity camera></a-entity>
+        </a-scene>
+    </body>
+</html>

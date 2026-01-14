@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>El Barrio Debajo Del Agua</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main id="app-container">
+        <section id="inicio" class="tab-content active">
+            <h1 class="app-greeting">¡Bienvenido a El Barrio Debajo Del Agua!</h1>
+            
+            <div id="semaforo-banner" class="status-banner" onclick="openSemaforoInfo()">
+                <span id="semaforo-text">SEMÁFORO: CALCULANDO RIESGO...</span>
+            </div>
+
+            <div class="weather-card-cdmx">
+                <div class="cdmx-header">
+                    AIRE Y SALUD
+                    <div id="location-name" style="font-size: 11px; font-weight: normal; opacity: 0.8; margin-top: 2px;">Detectando ubicación...</div>
+                </div>
+                <div class="cdmx-body">
+                    <div class="cdmx-column main-weather">
+                        <div class="weather-icon-circle">☁️</div>
+                        <h2 id="temp">--°</h2>
+                        <p id="weather-desc">Cargando...</p>
+                    </div>
+
+                    <div class="cdmx-column">
+                        <div class="gauge-container">
+                            <svg class="gauge" viewBox="0 0 100 50">
+                                <path class="gauge-bg" d="M10,45 A40,40 0 0,1 90,45" />
+                                <path id="gauge-air" class="gauge-value" d="M10,45 A40,40 0 0,1 90,45" style="stroke-dasharray: 0, 126; stroke: #419D78;" />
+                            </svg>
+                            <div class="gauge-icon">⋮⋮⋮</div>
+                        </div>
+                        <strong id="air-quality">--</strong><span>Aire</span>
+                    </div>
+
+                    <div class="cdmx-column">
+                        <div class="gauge-container">
+                            <svg class="gauge" viewBox="0 0 100 50">
+                                <path class="gauge-bg" d="M10,45 A40,40 0 0,1 90,45" />
+                                <path id="gauge-rain" class="gauge-value" d="M10,45 A40,40 0 0,1 90,45" style="stroke-dasharray: 0, 126; stroke: #3498db;" />
+                            </svg>
+                            <div class="gauge-icon">💧</div>
+                        </div>
+                        <strong id="rain-chance">--%</strong><span>Lluvia</span>
+                    </div>
+                </div>
+
+                <div class="cdmx-footer">
+                    <div>Visibilidad: <b id="visibility">--</b></div>
+                    <div>Presión: <b id="pressure">--</b></div>
+                    <div>Sensación: <b id="feels-like">--</b></div>
+                </div>
+            </div>
+
+            <div class="info-grid-container" style="margin-bottom: 12px;">
+                <div class="info-widget forecast-wide">
+                    <small>DETALLE DE PRECIPITACIÓN (3H)</small>
+                    <p id="next-3h-text">Analizando diagnóstico...</p>
+                </div>
+
+                <div class="info-widget">
+                    <span class="widget-icon">💧</span>
+                    <div class="widget-data">
+                        <small>HUMEDAD</small>
+                        <b id="humidity">--%</b>
+                    </div>
+                </div>
+
+                <div class="info-widget">
+                    <span class="widget-icon">🌬️</span>
+                    <div class="widget-data">
+                        <small>VIENTO</small>
+                        <b id="wind">-- km/h</b>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-widget forecast-wide" style="height: auto; margin-bottom: 25px; border: 1px solid rgba(0,0,0,0.05);">
+                <div style="display: flex; align-items: center; gap: 15px; width: 100%;">
+                    <div class="widget-icon">🗺️</div>
+                    <div class="widget-data">
+                        <small>ATLAS DE PROXIMIDAD (2KM)</small>
+                        <b id="proximidad-status">Escaneando entorno...</b>
+                    </div>
+                </div>
+                <p id="lista-proximidad" style="font-size: 11px; margin-top: 10px; line-height: 1.4; color: var(--text-dark);">
+                    Buscando canales, drenes y ríos en tiempo real...
+                </p>
+            </div>
+
+            <h3 class="section-title">🚨 Noticias Destacadas</h3>
+            <div class="swiper newsSwiper">
+                <div class="swiper-wrapper" id="news-wrapper"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+
+            <h3 class="section-title">💡 Tips Rápidos de Seguridad</h3>
+            <div class="quick-tip-box">
+                <p id="current-quick-tip">Cargando protocolos de emergencia...</p>
+            </div>
+        </section>
+
+        <section id="ar-section" class="tab-content">
+            <h2 class="page-header">Atlas de Riesgo y Modelado</h2>
+            <div class="swiper tinderSwiper">
+                <div class="swiper-wrapper" id="ar-cards-wrapper"></div>
+            </div>
+        </section>
+
+        <section id="guia" class="tab-content">
+            <h2 class="page-header">Guía de Seguridad</h2>
+            <div class="accordion">
+                <div class="acc-item">
+                    <input type="radio" name="acc" id="a1" checked>
+                    <label for="a1">Antes de la Inundación</label>
+                    <div class="acc-content"><ul id="list-before"></ul></div>
+                </div>
+                <div class="acc-item">
+                    <input type="radio" name="acc" id="a2">
+                    <label for="a2">Durante la Inundación</label>
+                    <div class="acc-content"><ul id="list-during"></ul></div>
+                </div>
+                <div class="acc-item">
+                    <input type="radio" name="acc" id="a3">
+                    <label for="a3">Después de la Inundación</label>
+                    <div class="acc-content"><ul id="list-after"></ul></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="info" class="tab-content">
+            <h2 class="page-header">Acerca del Proyecto</h2>
+            <div class="weather-card" style="padding: 25px; text-align: center;">
+                <h3>Eco de un Todo</h3>
+                <p style="font-size: 13px; color: #666; margin-bottom: 20px;">Prevención y concientización sobre inundaciones.</p>
+                <button class="action-btn" onclick="window.open('https://youtube.com/@ecodeuntodo', '_blank')">Canal de YouTube</button>
+            </div>
+        </section>
+
+        <div id="semaforo-modal" class="modal-overlay" onclick="closeSemaforoInfo()">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <h3>Guía del Semáforo de Riesgo</h3>
+                <div class="info-item"><span class="dot verde"></span><div><strong>RIESGO BAJO</strong><p>Sin lluvias importantes previstas.</p></div></div>
+                <div class="info-item"><span class="dot naranja"></span><div><strong>RIESGO MEDIO</strong><p>Llovizna o lluvia moderada.</p></div></div>
+                <div class="info-item"><span class="dot rojo"></span><div><strong>RIESGO ALTO</strong><p>Tormentas o lluvias torrenciales.</p></div></div>
+                <button class="action-btn" onclick="closeSemaforoInfo()" style="margin-top: 10px; background: var(--card-dark); color: white;">Entendido</button>
+            </div>
+        </div>
+    </main>
+
+    <nav class="android-nav">
+        <div class="nav-item active" onclick="changeTab('inicio', this)"><div class="nav-icon">🏠</div><span>Inicio</span></div>
+        <div class="nav-item" onclick="changeTab('ar-section', this)"><div class="nav-icon">👁️</div><span>Escenas AR</span></div>
+        <div class="nav-item" onclick="changeTab('guia', this)"><div class="nav-icon">📋</div><span>Guía</span></div>
+        <div class="nav-item" onclick="changeTab('info', this)"><div class="nav-icon">❓</div><span>Acerca</span></div>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
